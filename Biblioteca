@@ -1,0 +1,149 @@
+# ============================================================
+#  ACTIVIDAD: Creación de una clase en Python
+#  Autor: [Tu nombre]
+#  Fecha: [Fecha actual]
+#
+#  Objetivo:
+#  Aplicar los conceptos fundamentales de Programación Orientada
+#  a Objetos (POO) en Python: creación de clases, definición de
+#  atributos y métodos, uso de getters y setters, y relaciones
+#  de colaboración y composición entre clases.
+# ============================================================
+
+
+# ============================================================
+# CLASE LIBRO
+# ============================================================
+# Esta clase representa un libro, con atributos básicos:
+# título, autor y número de páginas.
+# Además, implementa métodos accesadores (get) y mutadores (set)
+# para controlar la lectura y modificación de los atributos.
+# ============================================================
+
+class Libro:
+    # Método constructor (__init__) para inicializar los atributos
+    def __init__(self, titulo, autor, paginas):
+        # Atributos encapsulados (uso de __ para indicar "privado")
+        self.__titulo = titulo
+        self.__autor = autor
+        self.__paginas = paginas
+
+    # ---------------------------
+    # MÉTODOS ACCESADORES (GET)
+    # ---------------------------
+    # Permiten obtener el valor de los atributos de forma controlada.
+    def get_titulo(self):
+        return self.__titulo
+
+    def get_autor(self):
+        return self.__autor
+
+    def get_paginas(self):
+        return self.__paginas
+
+    # ---------------------------
+    # MÉTODOS MUTADORES (SET)
+    # ---------------------------
+    # Permiten modificar los atributos de forma segura.
+    def set_titulo(self, nuevo_titulo):
+        self.__titulo = nuevo_titulo
+
+    def set_autor(self, nuevo_autor):
+        self.__autor = nuevo_autor
+
+    def set_paginas(self, nuevas_paginas):
+        self.__paginas = nuevas_paginas
+
+
+# ============================================================
+# CLASE BIBLIOTECA (Relación de Colaboración)
+# ============================================================
+# Una biblioteca "tiene" muchos libros, pero estos libros
+# pueden existir fuera de ella. Esa relación se conoce
+# como "colaboración".
+# ============================================================
+
+class Biblioteca:
+    def __init__(self):
+        # Se inicializa una lista vacía donde se guardarán objetos Libro
+        self.libros = []
+
+    # Método para agregar un libro a la biblioteca
+    def agregar_libro(self, libro):
+        # Se valida que el objeto sea de tipo Libro antes de agregarlo
+        if isinstance(libro, Libro):
+            self.libros.append(libro)
+        else:
+            print("⚠️ Solo se pueden agregar objetos de tipo Libro.")
+
+    # Método para mostrar todos los libros que tiene la biblioteca
+    def mostrar_libros(self):
+        print("\n📚 Libros en la Biblioteca:")
+        # Si la lista está vacía, se informa al usuario
+        if not self.libros:
+            print("No hay libros en la biblioteca.")
+        else:
+            # Se recorre la lista y se imprimen los datos de cada libro
+            for libro in self.libros:
+                print(f"- {libro.get_titulo()} ({libro.get_autor()}, {libro.get_paginas()} páginas)")
+
+
+# ============================================================
+# CLASE ESTANTE (Relación de Composición)
+# ============================================================
+# Un estante "contiene" libros, y su existencia depende del estante.
+# Si el estante se elimina, los libros que contiene también.
+# Esta relación se conoce como "composición".
+# ============================================================
+
+class Estante:
+    def __init__(self):
+        # Lista donde se almacenarán los objetos Libro
+        self.libros = []
+
+    # Método para agregar un libro al estante
+    def agregar_libro(self, libro):
+        # Validación de tipo de objeto
+        if isinstance(libro, Libro):
+            self.libros.append(libro)
+        else:
+            print("⚠️ Solo se pueden agregar objetos de tipo Libro.")
+
+    # Método para mostrar todos los libros que están en el estante
+    def mostrar_libros(self):
+        print("\n🗄️ Libros en el Estante:")
+        if not self.libros:
+            print("No hay libros en el estante.")
+        else:
+            for libro in self.libros:
+                print(f"- {libro.get_titulo()} ({libro.get_autor()}, {libro.get_paginas()} páginas)")
+
+
+# ============================================================
+# PRUEBA DEL CÓDIGO (Ejecución principal)
+# ============================================================
+# En esta sección se crean objetos de las clases anteriores
+# y se demuestra cómo se relacionan entre sí.
+# ============================================================
+
+# --- Creación de objetos de la clase Libro ---
+libro1 = Libro("Cien años de soledad", "Gabriel García Márquez", 471)
+libro2 = Libro("Don Quijote de la Mancha", "Miguel de Cervantes", 863)
+
+# --- Creación del objeto Biblioteca ---
+biblioteca = Biblioteca()
+
+# Se agregan los libros a la biblioteca (relación de colaboración)
+biblioteca.agregar_libro(libro1)
+biblioteca.agregar_libro(libro2)
+
+# --- Creación del objeto Estante ---
+estante = Estante()
+
+# Se agregan los libros al estante (relación de composición)
+estante.agregar_libro(libro1)
+estante.agregar_libro(libro2)
+
+# --- Mostrar libros almacenados ---
+biblioteca.mostrar_libros()
+estante.mostrar_libros()
